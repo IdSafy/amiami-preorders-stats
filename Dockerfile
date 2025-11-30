@@ -23,16 +23,14 @@ RUN npm run build
 #----------------
 FROM python:${PYTHON_BASE} AS backend_build
 
-# install PDM
-RUN pip install -U pdm
-# disable update check
-ENV PDM_CHECK_UPDATE=false
+# install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # copy files
-COPY pyproject.toml pdm.lock README.md /project/
+COPY pyproject.toml uv.lock README.md /project/
 
 # install dependencies and project into the local packages directory
 WORKDIR /project
-RUN pdm install --check --prod --no-editable
+RUN uv sync --frozen --no-install-project --no-dev
 
 #----------------
 # main image

@@ -2,12 +2,11 @@
 name = "amiami-api"
 authors = [
     {name = "IdSaf", email = "idolarod1@gmail.com"},
-    {name = "IdSafy", email = "idsaf@outlook.com"},
 ]
 license = {text = "MIT"}
 classifiers = ["License :: OSI Approved :: MIT License"]
-version = "0.1.0"
-description = "Default template for PDM package"
+version = "0.5.0"
+description = ""
 dependencies = [
     "pydantic>=2.6.4",
     "python-dotenv>=1.0.1",
@@ -23,17 +22,7 @@ dependencies = [
 requires-python = "==3.13.*"
 readme = "README.md"
 
-[tool.pdm.scripts]
-app.cmd = "uvicorn amiami_api.web:app"
-app.env = {PYTHONPATH = "src/"}
-
-npm.cmd = "npm"
-npm.working_dir = "frontend"
-
-[tool.pdm]
-distribution = false
-
-[tool.pdm.dev-dependencies]
+[dependency-groups]
 dev = [
     "pre-commit>=3.7.0",
     "pytest>=8.3.3",
@@ -42,6 +31,25 @@ dev = [
     "aioresponses>=0.7.7",
     "mypy>=1.10.0",
 ]
+#[tool.pdm.scripts]
+#app.cmd = "uvicorn amiami_api.web:app"
+#app.env = {PYTHONPATH = "src/"}
+
+#npm.cmd = "npm"
+#npm.working_dir = "frontend"
+
+#[tool.pdm]
+#distribution = false
+
+#[tool.pdm.dev-dependencies]
+#dev = [
+#    "pre-commit>=3.7.0",
+#    "pytest>=8.3.3",
+#    "httpx>=0.27.2",
+#    "pytest-asyncio>=0.24.0",
+#    "aioresponses>=0.7.7",
+#    "mypy>=1.10.0",
+#]
 
 [tool.flake8]
 max-line-length = 150
@@ -70,3 +78,4 @@ pythonpath = [
 ]
 asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "auto"
+
